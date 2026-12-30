@@ -24,7 +24,11 @@ def head(title,desc,path,img,kind='website',extra='',index=True):
 ld=lambda o:'<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('<','\\u003c')+'</script>'
 ORG={'@type':'Organization','name':'سلسلة','url':BASE+'/','logo':BASE+'/icon-180.png','sameAs':[a[2] for a in ACC]}
 links=lambda e:'<div class="lnk">'+''.join(f'<a href="{h(u)}">{h(n)}</a>' for n,u in e['links'])+'</div>' if e['links'] else ''
-vid=lambda e:f'<video controls playsinline preload="none" poster="/media/cover{e["n"]}.jpg" src="/media/ep{e["n"]}.mp4" aria-label="{h(e["title"])}"></video>'
+has=lambda e:os.path.exists(f'{O}/media/ep{e["n"]}.mp4')
+def vid(e,tag=False):
+    if has(e): return f'<video controls playsinline preload="none" poster="/media/cover{e["n"]}.jpg" src="/media/ep{e["n"]}.mp4" aria-label="{h(e["title"])}"></video>'
+    # ما عندنا ملف الفيديو: الغلاف يفتح الحلقة على يوتيوب
+    u=dict(e['links'])['يوتيوب']; return f'<a class="vd" href="{h(u)}" aria-label="شوف الحلقة على يوتيوب: {h(e["title"])}"><img src="/media/cover{e["n"]}.jpg" alt="" loading="lazy"><b>شوفها على يوتيوب</b></a>'+(f'<span class="epn">EP {e["n"]:03d}</span>' if tag else '')
 BREAK='<div class="brk" aria-hidden="true"><canvas></canvas></div>'
 def put(p,t):
     os.makedirs(os.path.dirname(O+p),exist_ok=True); open(O+p,'w',encoding='utf8').write(t)
@@ -42,7 +46,7 @@ def post(i,e):
 <p class="note">آخر مراجعة: {h(e['rev'])}. محتوى تعليمي، وليس نصيحة مالية.</p>{nx}</article><aside>{vid(e)}<p>الحلقة {e['n']}</p>{links(e)}</aside></div></main>{FOOT}{BEACON}</body></html>
 '''
 N=list(reversed(E)); BY={e['n']:e for e in E}; plan=h(json.dumps(D['plan'],ensure_ascii=False))
-eps='\n'.join(f'<article class="ep">{"<span class=new>الأحدث</span>" if i==0 else ""}{vid(e)}<h3>{h(e["title"])}</h3><a href="{url(e)}">اقرأ المقال</a>{links(e)}</article>' for i,e in enumerate(N))
+eps='\n'.join(f'<article class="ep">{"<span class=new>الأحدث</span>" if i==0 else ""}{vid(e,True)}<h3>{h(e["title"])}</h3><a href="{url(e)}">اقرأ المقال</a>{links(e)}</article>' for i,e in enumerate(N))
 lst='\n'.join(f'<a{" class=big" if i==0 else ""} href="{url(e)}"><img src="/media/cover{e["n"]}.jpg" alt="" loading="lazy"><div><h3>{h(e["title"])}</h3><p>{h(e["card"] or e["desc"])}</p></div></a>' for i,e in enumerate(N))
 acc=''.join(f'<li><a href="{u}">{n}<span>{h(s)}</span></a></li>' for n,s,u,_ in ACC)
 T,DS='سلسلة | كريبتو ببساطة','أخبار الكريبتو بالعربي وببساطة: أسعار لايف، حلقات قصيرة، ومقال بمصادره لكل حلقة.'
@@ -72,5 +76,6 @@ put('/style.css',(R('style.css')+R('matrix.css')).replace('url(media/','url(/med
 put('/site.js',(R('site.js')+R('matrix.js')).replace("'media/","'/media/"))
 os.makedirs(O+'/media/f',exist_ok=True)
 for f in os.listdir('f'): shutil.copy('f/'+f,O+'/media/f/'+f)
-miss=[p for e in E for p in (f'/media/cover{e["n"]}.jpg',f'/media/ep{e["n"]}.mp4',f'/media/og/{e["n"]}.jpg') if not os.path.exists(O+p)]
+miss=[p for e in E for p in (f'/media/cover{e["n"]}.jpg',f'/media/og/{e["n"]}.jpg') if not os.path.exists(O+p)]
 print('حلقات',len(E),'صفحات',len(PAGES),'| ناقص:',miss or 'لا شي')
+print('بدون ملف فيديو (تفتح على يوتيوب):',[e['n'] for e in E if not has(e)] or 'لا شي')
