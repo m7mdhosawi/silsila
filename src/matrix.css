@@ -1,0 +1,46 @@
+
+/* ===== ماتركس سايبر بهوية سلسلة (Mo، 29 ديسمبر 10:21 م)، ونسخته الهادية (Mo، 30 ديسمبر 10:30 ص): المطر في الهيدر بس، وبدون خطوط شاشة ولا رجّة ===== */
+/* خط الهوية Alexandria من عندنا، في كل شي (Mo، 30 ديسمبر 1:52 م) */
+@font-face{font-family:Alexandria;src:url(media/f/alexandria-arabic-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+60C-6FF,U+750-77F,U+8A0-8FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Alexandria;src:url(media/f/alexandria-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2000-200B,U+2010-206F,U+20AC,U+2122,U+2212}
+:root{--night:#00020f;--deep:#020620;--line:rgba(96,146,255,.34);--neon:#4f86ff;
+--hud:linear-gradient(var(--ice),var(--ice)) 0 0/22px 2px,linear-gradient(var(--ice),var(--ice)) 0 0/2px 22px,linear-gradient(var(--ice),var(--ice)) 100% 0/22px 2px,linear-gradient(var(--ice),var(--ice)) 100% 0/2px 22px,linear-gradient(var(--ice),var(--ice)) 0 100%/22px 2px,linear-gradient(var(--ice),var(--ice)) 0 100%/2px 22px,linear-gradient(var(--ice),var(--ice)) 100% 100%/22px 2px,linear-gradient(var(--ice),var(--ice)) 100% 100%/2px 22px}
+body{background:var(--night)}
+#home{position:relative}#rain{position:absolute;inset:0 0 auto;width:100%;height:min(560px,70vh);z-index:0;pointer-events:none;opacity:.5;-webkit-mask-image:linear-gradient(#000 20%,transparent 92%);mask-image:linear-gradient(#000 20%,transparent 92%)}
+h1,h2{text-shadow:0 0 26px rgba(79,134,255,.32)}
+/* الهيرو */
+.hero{background:none}.hero::before{content:"";position:absolute;inset:0;background:url(media/b/site-wide.jpg) left bottom/cover;-webkit-mask-image:linear-gradient(transparent 6%,#000 52%);mask-image:linear-gradient(transparent 6%,#000 52%)}
+.film{-webkit-mask-image:linear-gradient(transparent 6%,#000 52%);mask-image:linear-gradient(transparent 6%,#000 52%)}
+.hero p,.top nav a{background:rgba(0,2,15,.6);box-shadow:0 0 14px 8px rgba(0,2,15,.6)}
+/* الأزرار والإطارات: زوايا مقصوصة */
+.btn{--cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);position:relative;isolation:isolate;border:0;border-radius:0;background:var(--neon);clip-path:var(--cut)}.btn::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:#030b30;clip-path:var(--cut);transition:background .15s}.btn:hover{background:var(--neon)}.btn:hover::before{background:var(--blue)}
+.btn.on,.btn.on::before{background:var(--ice)}.btn.on:hover,.btn.on:hover::before{background:var(--peach);color:#3d1a05}
+.slab{border-radius:0;border:1px solid var(--line);background:var(--hud),linear-gradient(180deg,rgba(8,24,84,.93),rgba(2,8,38,.95));background-repeat:no-repeat;box-shadow:0 0 40px rgba(31,85,245,.2)}
+.seg,.live,.seg button{border-radius:0}.seg,.live{background:rgba(0,2,15,.75);border:1px solid var(--line)}
+#coins li{border-radius:0}
+.arr button{border-radius:0;background:rgba(2,8,38,.85);border:1px solid var(--neon);box-shadow:none}
+.next time{border-radius:0}
+.new{border-radius:0;top:12px;inset-inline-start:12px}
+/* الأقسام خلفية هادية */
+.eps{background:none}.blog{background:linear-gradient(180deg,transparent,#030a30 220px,#030a30 82%,transparent)}
+.abt{background:linear-gradient(180deg,transparent,#06154f 70%,#0a2282)}footer{background:#00020f;border-top:1px solid var(--line)}
+.ic{filter:drop-shadow(0 0 18px rgba(79,134,255,.35))}
+.ep video,.post video{border-radius:0;box-shadow:0 0 0 1px var(--line)}.rail{gap:26px;padding-block:14px 22px}
+.epn{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;line-height:1.4;font-variant-numeric:tabular-nums;color:var(--peach);margin-top:12px;direction:ltr;justify-content:flex-end}.epn::before{content:"";flex:1;height:1px;background:var(--line)}
+.ep{gap:6px}.ep h3{font-size:18px}
+.list a{border-top:1px solid var(--line);transition:background .15s}.list a:hover{background:linear-gradient(270deg,rgba(31,85,245,.32),transparent)}.list a:hover img{outline-color:var(--peach)}
+.list img,.list .big img{border-radius:0;outline:1px solid var(--line);outline-offset:0}
+.acc a{border-bottom:1px solid var(--line)}.acc a:hover{background:linear-gradient(270deg,rgba(31,85,245,.4),transparent)}
+/* المقال */
+.bar{background:none}.post{background:linear-gradient(180deg,transparent,rgba(0,4,28,.86) 200px)}.post h2{font-size:24px;line-height:1.5;text-shadow:none}
+@media(max-width:900px){.post aside{margin-top:34px}}
+@media(max-width:700px){.hero{background:none}.hero::before{background:url(media/b/site-tall.jpg) center bottom/100% auto no-repeat;inset:auto 0 0;aspect-ratio:3/4}.hero::before,.film{-webkit-mask-image:linear-gradient(transparent 8%,#000 46%);mask-image:linear-gradient(transparent 8%,#000 46%)}.list .big h3{font-size:22px}.rail{gap:20px}}
+@media print{#rain{display:none}}
+/* ===== الهيدر: سطرين بنفس العرض (Mo، 29 ديسمبر 10:29 م) ===== */
+.hero>.w>div{container-type:inline-size;max-width:min(580px,46vw)}
+.hero h1 span{display:block;white-space:nowrap;font-size:16.05cqw;font-weight:700;line-height:1.3}.hero h1 span+span{font-size:8.32cqw;font-weight:600;line-height:1.45}
+.hero p{text-wrap:balance;max-width:none}
+.hero::before{transition:opacity .5s}.hero:has(.film.on)::before{opacity:0}
+@media(min-width:701px){.hero p{background:none;box-shadow:none;font-size:19px;text-shadow:0 1px 3px #00020f,0 0 12px rgba(0,2,15,.95),0 0 26px rgba(0,2,15,.9)}}
+@media(max-width:700px){.hero>.w>div{max-width:none}}
+/* ===== نهاية الهيدر ===== */

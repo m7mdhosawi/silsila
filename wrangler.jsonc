@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // موقع سلسلة: ملفات جاهزة بس، بدون كود على الخادم
+  "name": "silsila",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./public", "not_found_handling": "404-page" }
+}

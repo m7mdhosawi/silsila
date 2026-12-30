@@ -1,0 +1,10 @@
+/* ===== نسخة الاستضافة: صفحة «ابدأ من هنا» ===== */
+.steps{list-style:none;margin:36px 0 0;padding:0}
+.steps a{display:grid;grid-template-columns:72px 108px 1fr;gap:28px;align-items:center;padding:22px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+.steps b{font-weight:600;font-size:44px;line-height:1;color:var(--peach);text-align:center}
+.steps img{width:108px;height:144px;object-fit:cover;outline:1px solid var(--line)}
+.steps h2{font:600 22px/1.45 Alexandria,sans-serif;margin:0;text-shadow:none}.steps p{color:var(--soft);font-size:16px;margin-top:6px;max-width:58ch}
+.steps a:hover h2{color:var(--peach)}
+.solo .w{display:block}
+.share{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.post .share .btn{color:#fff}.post .share .btn.on{color:#0a2590}
+@media(max-width:700px){.steps a{grid-template-columns:34px 76px 1fr;gap:14px;padding:16px 0}.steps b{font-size:28px}.steps img{width:76px;height:101px}.steps h2{font-size:17px}.steps p{font-size:14px;line-height:1.7}}
